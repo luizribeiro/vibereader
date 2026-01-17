@@ -1,46 +1,34 @@
 { pkgs, lib, config, inputs, ... }:
 
 {
-  # https://devenv.sh/basics/
-  env.GREET = "devenv";
+  packages = [
+    pkgs.git
+    pkgs.ffmpeg
+  ];
 
-  # https://devenv.sh/packages/
-  packages = [ pkgs.git ];
+  languages.python = {
+    enable = true;
+    version = "3.11";
+    venv.enable = true;
+    venv.requirements = ''
+      torch
+      torchaudio
+      transformers
+      huggingface_hub
+      soundfile
+      pydub
+      accelerate
+      safetensors
+      vibevoice @ git+https://github.com/microsoft/VibeVoice.git
+    '';
+  };
 
-  # https://devenv.sh/languages/
-  # languages.rust.enable = true;
-
-  # https://devenv.sh/processes/
-  # processes.dev.exec = "${lib.getExe pkgs.watchexec} -n -- ls -la";
-
-  # https://devenv.sh/services/
-  # services.postgres.enable = true;
-
-  # https://devenv.sh/scripts/
-  scripts.hello.exec = ''
-    echo hello from $GREET
+  scripts.generate-audio.exec = ''
+    python generate_audio.py "$@"
   '';
 
-  # https://devenv.sh/basics/
   enterShell = ''
-    hello         # Run scripts directly
-    git --version # Use packages
+    echo "Podcast RSS dev environment"
+    echo "Run: generate-audio input.md output.mp3"
   '';
-
-  # https://devenv.sh/tasks/
-  # tasks = {
-  #   "myproj:setup".exec = "mytool build";
-  #   "devenv:enterShell".after = [ "myproj:setup" ];
-  # };
-
-  # https://devenv.sh/tests/
-  enterTest = ''
-    echo "Running tests"
-    git --version | grep --color=auto "${pkgs.git.version}"
-  '';
-
-  # https://devenv.sh/git-hooks/
-  # git-hooks.hooks.shellcheck.enable = true;
-
-  # See full reference at https://devenv.sh/reference/options/
 }

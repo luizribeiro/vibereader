@@ -8,3 +8,10 @@ devenv.local.yaml
 
 # pre-commit
 .pre-commit-config.yaml
+
+# Model cache
+.cache/
+
+# Generated audio
+*.mp3
+*.wav
